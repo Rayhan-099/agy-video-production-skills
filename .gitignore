@@ -1,0 +1,27 @@
+# Secrets & local credentials
+.env
+.env.*
+*.key
+*.pem
+*token*
+*secret*
+
+# Heavy rendered media & binaries
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.sf2
+*.pdf
+renders/
+qa/
+backup_*/
+
+# Dependencies & caches
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.log

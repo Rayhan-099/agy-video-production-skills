@@ -1,0 +1,34 @@
+# Lessons Learned (Real Failures & Verified Fixes)
+
+Every item below was actually encountered and fixed during Projects 01–04.
+
+## Rendering & WebGL
+| Problem | Cause | Verified Fix | Status |
+|---|---|---|---|
+| `--gl=swiftshader` crashes (`Error creating WebGL context`) | Chrome headless shell 158 dropped legacy `swiftshader` flag | Use **`--gl=swangle`** in CLI and `remotion.config.ts` | Tested & successful |
+| `PCFSoftShadowMap has been removed` warning | Newer Three.js deprecation | Use `THREE.PCFShadowMap` with `key.shadow.radius = 4.5` | Tested & successful |
+| `aoMap` shows no darkening | Three.js r151+ reads `uv1` instead of `uv` for `aoMap` | Copy `geo.setAttribute('uv1', geo.attributes.uv.clone())` via `enableAO()` | Tested & successful |
+| `eyeGlowL`/`eyeGlowR` z-fighting with pupil | Glowing plane only `0.005` ahead of pupil | Place eye glow clearly forward (`z = 0.495` vs pupil `0.465`) | Tested & successful |
+| Floor clipping on spring overshoot | `spring()` can overshoot below `0` | Clamp feet/props with `Math.max(floorY, ...)` | Tested & successful |
+| Loud plaid cloth texture | High-amplitude sine weave normal map (`0.45`) | Reduce weave contrast and set `normalScale` to `0.15–0.16` | Tested & successful |
+| `2.13 s` frozen shot detected (`freezedetect`) | Scene held constant camera + static pose between `f90–162` | Add continuous secondary motion (stomp, laugh bounce, slow dolly push) | Tested & successful |
+| Full re-render slow on CPU (`~20–31 min`) | Single-threaded SwiftShader + `Reflector` second pass | Preview 1 still per scene first; patch localized glitches with `--frames=A-B` + FFmpeg `trim`/`concat` splice | Tested & successful |
+| Remotion outputs `yuvj420p` full-range | JPEG intermediate frame pipeline | Always finalize with `-vf "scale=in_range=full:out_range=tv" -pix_fmt yuv420p -colorspace bt709 ... -movflags +faststart` | Tested & successful |
+| HyperFrames `media_load_failed` on symlinks | Sandboxed renderer blocked outside-root symlinks | Use hardlinks (`cp -al`) instead of symlinks | Tested & successful |
+| `multiple_root_compositions` error | 16:9 and 9:16 in same HyperFrames root | Split into separate composition roots | Tested & successful |
+
+## Audio & Subtitles
+| Problem | Cause | Verified Fix | Status |
+|---|---|---|---|
+| `22 s` of accidental silent gaps in 46 s Reel (V1) | Hardcoded scene timestamps far wider than TTS duration | Auto-pack lines dynamically in Python from actual WAV lengths, emit `sceneTimings.ts` directly | Tested & successful |
+| Requested BGM at `50%` drowned narrator | Commercial MP3 (`-16.4 LUFS`) was `4.3 dB` louder than raw TTS (`-20.7 LUFS`) | Always measure LUFS of every stem first; set BGM `~15–16 dB` below voice (`volume=0.20–0.22` + sidechain duck) | Tested & successful |
+| `edge-tts` transient disconnects | Occasional `ConnectionClosedBeforeAudio` | Cache per-line WAVs + 6 retries with linear backoff | Tested & successful |
+| Whisper misheard names (`"Minecraft"` → `"my craft"`, `"Nooby"` → `"Newbie"`) | Homophone / proper noun ambiguity | Normalize known names in caption builder AND inspect SRT + contact sheet | Tested & successful |
+| PyAV `metadata_errors` in Whisper | Decoding container via PyAV failed on some files | Decode via FFmpeg to 16 kHz mono PCM NumPy array before passing to `faster_whisper` | Tested & successful |
+| `edge-tts` missing in system Python | Installed in isolated venv | Always invoke `~/Videos/Christmas-Short/.venv/bin/python` | Tested & successful |
+| Need Roblox creator voice without breaking captions | Changing TTS speaker/rate shifts timestamps | Use `rubberband=pitch=1.28:tempo=1.0:formant=shifted` + `3.2 kHz +3 dB` EQ — exact `0.000 s` sync preserved | Tested & successful |
+
+## Not Yet Tested / Experimental
+- **React Three Fiber (`@react-three/fiber`)** — listed as an option in project briefs, but all completed 3D Reels used direct vanilla **Three.js** inside a deterministic `ThreeScene.tsx` wrapper (fewer React reconciliation pitfalls inside Remotion). *Recommended for exploration only — do not replace working `ThreeScene.tsx` without testing.*
+- **60 FPS WebGL rendering** — all verified renders are `30 FPS` due to CPU SwiftShader speed (`~1.0–1.5 s/frame` for PBR + `Reflector`). *60 FPS on CPU would double render time to ~40–60 min.*
+- **Blender-exported GLB assets** — Blender is not installed on this machine; all 3D models are procedural Three.js geometry.

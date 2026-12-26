@@ -1,0 +1,39 @@
+---
+name: threejs-character-animation
+description: >-
+  Implements deterministic Three.js WebGL scenes inside Remotion with procedural PBR textures
+  (fBM noise, Sobel normal maps, roughness maps, aoMap), soft PCF shadows, subsurface scattering,
+  Fresnel rim light, planar Reflector pools, animated GLSL water caustics, and volumetric mist shafts.
+---
+
+# Three.js WebGL & Procedural PBR Pipeline
+
+Proven architecture from Project 04 v2 (`grades-height-3d-v2/src/models/proceduralPBR.ts` + `src/components/ThreeScene.tsx`).
+
+## Deterministic Scene Wrapper (`ThreeScene.tsx`)
+- Always create `WebGLRenderer` with `preserveDrawingBuffer: true`, `ACESFilmicToneMapping`, `outputColorSpace = THREE.SRGBColorSpace`.
+- Use **`THREE.PCFShadowMap`** (never removed `PCFSoftShadowMap`) with `shadow.mapSize.set(1536, 1536)`, `shadow.radius = 4.5`, `bias = -0.0005`, `normalBias = 0.03`.
+- Drive **every** transform, camera position, and GLSL `uTime` uniform strictly from `frame` and `timeS = frame / fps` — never `requestAnimationFrame`, `Date.now()`, or unseeded `Math.random()`.
+- Dispose geometries and materials in the cleanup hook to prevent leaks across renders.
+
+## Procedural PBR Texture Sets (`buildPBRMaterialSet`)
+- Generate tileable `256×256` cached `<canvas>` textures once per material kind (`brick`, `grass`, `walkway`, `wood`, `plaster`, `cloth`):
+  - **Procedural fBM noise** (deterministic hash + periodic bilinear value noise)
+  - **Normal map** (Sobel finite-difference height field → tangent-space RGB)
+  - **Roughness map** (distinguish matte mortar/grass from damp reflective concrete puddles or waxed wood)
+  - **Ambient occlusion (`aoMap`)** — **CRITICAL:** Three.js r151+ requires `uv1`! Always call `enableAO(geo)` (`geo.setAttribute('uv1', geo.attributes.uv.clone())`).
+- Keep fabric weave subtle (`normalScale: 0.15–0.16`) so clothes look tactile, not plaid.
+
+## Custom GLSL Shaders (`onBeforeCompile` & `ShaderMaterial`)
+- **Fresnel Rim Light:** inject view-space `pow(clamp(1.0 - max(dot(fresNorm, fresView), 0.0), 0.0, 1.0), uRimPower)` for crisp character silhouette separation.
+- **Subsurface Scattering (SSS):** add gentle warm wrap-diffuse backlit glow (`uSssColor = 0xff8c52`, `uSssStrength = 0.14–0.16`) on skin and foliage.
+- **Planar Reflection (`Reflector`):** import `three/examples/jsm/objects/Reflector.js`, keep `textureWidth/Height = 512` (crisp on CPU SwiftShader!).
+- **Water Caustics:** transparent multi-iteration interference shader layered `0.015` above the `Reflector` surface, driven by `uTime`.
+- **Volumetric Fog / Mist:** combine `THREE.FogExp2` with additive soft-edged shader light shafts drifting deterministically from `uTime`.
+
+## Scene-Appropriate Effect Rule
+Apply effects **only where they serve the scene**: water scenes get `Reflector` + caustics; interiors get soft shadows + `aoMap` + wood/plaster normals; character close-ups get subtle SSS + Fresnel rim; moody/study scenes get mist shafts + rim lights + dust motes.
+
+## Performance Notes (CPU SwiftShader via `--gl=swangle`)
+- Cache all procedural textures in a module-level `Map`.
+- Always render **1 hero still per scene first** (`remotion still --gl=swangle`) before launching a full `~20–31 min` render.
