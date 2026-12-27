@@ -34,6 +34,20 @@ Every item below was actually encountered and fixed during Projects 01–04.
 | Requested `"30% BGM"` misread as `+30 dB` or unnormalized track | Confusing linear amplitude with dB gain or skipping normalization | Peak-normalize BGM to `-1.0 dBFS`, apply exact **`volume=0.30`** (`-10.46 dB`), then gentle voice-first sidechain ducking (`threshold=0.08:ratio=1.8`) | Tested & successful |
 | 2D anime character mouths look disconnected from speech | Arbitrary sine-wave mouth flapping during silent pauses | Compute per-frame normalized RMS lip-sync envelope (`mouthData.ts`) directly from the packed narration WAV | Tested & successful |
 
+## Adopted From `blocky-3d-story-video` Production Benchmark
+| Problem | Cause | Verified Fix | Status |
+|---|---|---|---|
+| Close-up push-in ends cropped on torso | Strong `15–25%` push-in applied blindly to close-ups | Cap close-up push-in at **`<= 8%`** (or sideways drift); inspect the **LAST** frame of every close-up | Adopted |
+| Flat side-on shot blocked by table/props | Camera perpendicular to desk between two actors | Replace with **OTS → close-up → front two-shot w/ furniture low** | Adopted |
+| Thin cartoon face lines vanish in wide shots | Canvas face stroke `0.022 * S` too faint at distance | Use **`0.03 * S` ink width** + soft radial cheek blush + subtle nose curve | Adopted |
+| Captions overlap character chin | Face sits too low in vertical frame | Keep **chin above `62%` frame height** (caption baseline near `71%`, faces upper `45%`) | Adopted |
+| Night flames blow out to white discs | High bloom + bright emissive flames | Cap `bloom.strength <= 0.35`, lightning exposure `<= 1.1`, add faint steam/smoke puff above flame | Adopted |
+| Yellow hero outfit turns orange at night | Warm key light shifts hue | Test hero palette under night look; lower saturation slightly or cool the key tint | Adopted |
+| Day skies look sterile/flat grey | Missing atmospheric haze | Pair blue sky + cumulus clouds with pale blue fog (`#c4d2ec`, density `0.0028–0.004`) | Adopted |
+| Patch script aborts silently before render | Assert fired before file write | Verify one changed line on disk before launching any 20–40 min render | Adopted |
+| Storyboard frame order scrambled | Unpadded 2-digit vs 3-digit filenames across `--frames` batches | Render `~17`-frame batches w/ `--timeout=180000` and zero-pad filenames to 3 digits | Adopted |
+| Generated voice drags between sentences | Median pauses `> 0.5 s` | Run `scripts/audio/tighten_pauses.py --target 0.36` (removes `< -50 dBFS` silence only) | Adopted |
+
 ## Not Yet Tested / Experimental
 - **React Three Fiber (`@react-three/fiber`)** — listed as an option in project briefs, but all completed 3D Reels used direct vanilla **Three.js** inside a deterministic `ThreeScene.tsx` wrapper (fewer React reconciliation pitfalls inside Remotion). *Recommended for exploration only — do not replace working `ThreeScene.tsx` without testing.*
 - **60 FPS WebGL rendering** — all verified renders are `30 FPS` due to CPU SwiftShader speed (`~1.0–1.5 s/frame` for PBR + `Reflector`). *60 FPS on CPU would double render time to ~40–60 min.*

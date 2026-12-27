@@ -29,6 +29,14 @@ Open every generated JPEG and actively hunt for:
 
 ## Mandatory Final Checklist
 - Complete every checkbox in [production-checklist.md](../../templates/production-checklist.md) and [quality-standards.md](../../knowledge/quality-standards.md).
+- **Quantitative Style & Retention Score ([qa_metrics.py](../../scripts/quality-check/qa_metrics.py)):**
+  - Measures Sobel edge density (`0.09–0.24` sweet spot), camera motion median (`~8.5`), static fraction (`<= 2%`), cuts/min (`~36/min` viral benchmark), tonal warmth arc, audio dead-stop hold (`~0.4–1.3 s`), and optional `--whisper` WPM/pause median (zero OpenCV required).
+  - Combine with the **10-item Fresh-Eyes Visual Rubric** ([world-story-12-part.md](../../templates/world-story-12-part.md)): **`Final = 70% measured + 30% visual`** (`>= 85.0` → **`GOAL REACHED`**).
+- **High-Risk Frame Checks (Hard-Earned Rules):**
+  - Always inspect the **LAST frame of every close-up** (ensure push-in didn't crop head / drift onto torso, chin stays above `62%`).
+  - For every shot with **travel or tracking camera**, also render stills at **`15%` and `85%`** of the shot duration.
+  - **Patch-script safety:** after running any automated patch/edit script, assert/verify one changed line actually saved on disk before starting a 20–40 min render.
+  - **Long storyboard batching:** render storyboard stills in `~17`-frame chunks with `--timeout=180000`, zero-pad filenames to 3 digits so sheet order never scrambles.
 - **Character-Rename Zero-Leftover Audit** *(whenever renaming characters across a project)*:
   1. `grep -rniE "\b(old_name_1|old_name_2)\b" src/ renders/*.srt package.json` → must return **zero** hits.
   2. Run `faster-whisper` (`small.en` via raw FFmpeg `f32le` PCM) on the final narration WAV and verify regex hits for old names == **`[]`**.

@@ -34,6 +34,13 @@ Proven architecture from Project 04 v2 (`grades-height-3d-v2/src/models/procedur
 ## Scene-Appropriate Effect Rule
 Apply effects **only where they serve the scene**: water scenes get `Reflector` + caustics; interiors get soft shadows + `aoMap` + wood/plaster normals; character close-ups get subtle SSS + Fresnel rim; moody/study scenes get mist shafts + rim lights + dust motes.
 
+## Display-Space Color Grade Shader & Lighting Caps
+- **Post-grade order (`GradeShader` after tone mapping + sRGB):**
+  `c = c * uGain + uLift * (1.0 - c);` → `pow(max(c, 0.0), vec3(1.0 / uGamma))` → `(c - 0.5) * uContrast + 0.5` → `mix(vec3(luma), c, uSaturation)` → optional subtle vignette.
+- **Day skies need haze, not sterile clear air:** pair blue skies + cumulus clouds with pale blue `FogExp2` (`#c4d2ec`, density `0.0028–0.004`) and gentle bloom (`~0.30`).
+- **Night fire / lightning blowout caps:** cap `bloom.strength <= 0.35` on shots with multiple flames (size `<= 3`, add a faint steam/smoke puff above each flame) and cap lightning flash exposure at `1.1`.
+- **Resolved coda grading:** shift ending daylight slightly warmer/lower exposure (late-afternoon feel) so the film keeps a pleasing tonal arc (`arc_warmth ~1.4–1.7`).
+
 ## Performance Notes (CPU SwiftShader via `--gl=swangle`)
 - Cache all procedural textures in a module-level `Map`.
-- Always render **1 hero still per scene first** (`remotion still --gl=swangle`) before launching a full `~20–31 min` render.
+- Always render **1 hero still per scene first** (`remotion still --gl=swangle`) — and **batch storyboards in ~17-frame chunks** with `--timeout=180000`, zero-padding filenames before stitching! — before launching a full `~20–40 min` render.

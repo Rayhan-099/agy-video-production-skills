@@ -28,5 +28,17 @@ Write stories that hook immediately, remain crystal clear on first watch, and re
 - Design a **loopable ending** (visual fade/match back to Scene 1 color or framing).
 
 ## Scene Planning Template
-Use [instagram-reel.md](../../templates/instagram-reel.md) or [roblox-comedy-story.md](../../templates/roblox-comedy-story.md) capturing:
+- **30–65 s Reels:** use [instagram-reel.md](../../templates/instagram-reel.md) or [roblox-comedy-story.md](../../templates/roblox-comedy-story.md).
+- **2-minute Viral World Story (`370–435` words, `~188 WPM`) & Time-Travel/POV Comedy (`225–246` words):** use [world-story-12-part.md](../../templates/world-story-12-part.md).
+
+## Two Proven Viral Script Architectures (Benchmark-Measured)
+1. **12-Part World Story** *(Premise → How it works → Rule/Limit → Odd Detail → Narrator's "worst" trait → Cost → Keepsake → Turn at `34–43%` → Everyone Fails → Reframe at `58–73%` → The Act → Present-tense Callback Coda)*:
+   - Short declarative sentences (median `5–7` words, `22–41%` fragments ≤ 4 words, `~3 words/sec`).
+   - **Plant and pay off everything:** every odd clue in the first third returns in the last third; the narrator's "flaw" is the exact tool needed for the twist.
+   - **Tense shift:** present (world) → past (event) → present (callback joke coda, `4–14` words).
+2. **Time-Travel / Absurd POV Comedy** *(ends mid-sentence looping directly back into the ALL-CAPS title ending in `...`)*.
+
+Run [script_check.py](../../scripts/story/script_check.py) (`--family world|timetravel|reel`) on every draft before generating TTS!
+
+Capture per scene:
 `Scene # | Duration | Narration | Visual Action | Character Action | Camera | SFX | On-Screen Text | Transition | Retention Purpose`.

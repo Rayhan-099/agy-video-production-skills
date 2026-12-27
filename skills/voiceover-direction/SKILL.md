@@ -48,3 +48,7 @@ From our 6-voice audition on `"THIS ANIMAL POOPS MINECRAFT BLOCKS. I'm not jokin
 - **Preserve caption sync when changing voice tone:** use FFmpeg `rubberband=pitch=X:tempo=1.0:formant=shifted` so word timestamps remain `0.000 s` exact!
 - **Incremental Character Renames:** reuse unchanged `*_roblox.wav` lines and re-synthesize **only** name-containing lines. Match the exact cumulative `rubberband` pitch (avoid double-shifting!) and fit slight syllable differences with gentle `atempo` (`min(1.22, dur_raw / max(0.2, slot_dur - 0.02))`) + `6 ms` edge fades so existing `CUES` remain locked.
 - **Always verify intelligibility** with Faster-Whisper `small.en` (`lang=en, p=1.00`) after pitch-shifting or EQ.
+- **Target Narrator Benchmarks & Automated Pacing Fix:**
+  - Target pace: **`~188 WPM`** overall (`~243 WPM` while speaking), median pause **`~0.36 s`**, typical youthful male pitch **`~174 Hz`** (`130–220 Hz`, ~1 octave range).
+  - Run [voice_check.py](../../scripts/audio/voice_check.py) on any narration WAV + `words.json` to audit pace, pauses, leading silence, speech level, clipping %, and SNR.
+  - If pauses run too long (common in generated TTS), run [tighten_pauses.py](../../scripts/audio/tighten_pauses.py) (`--target 0.36`) — it trims **only `< -50 dBFS` silence** keeping `70 ms` safety margins and `8 ms` crossfades without touching speech cadence!
