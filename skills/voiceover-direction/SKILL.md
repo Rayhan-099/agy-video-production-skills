@@ -24,8 +24,27 @@ From our 6-voice audition on `"THIS ANIMAL POOPS MINECRAFT BLOCKS. I'm not jokin
 | **Curious Science Storyteller** | `en-US-AndrewNeural` | `+10%`, `+1Hz` | Light comp, clear articulation |
 | **Cozy / Emotional Storyteller** | `en-GB-RyanNeural` | `+0%..+4%`, `+0Hz` | Warm natural dynamics, generous breathing |
 
+## Multi-Character 4-Voice Casting Presets (Verified)
+
+### 3D Roblox College Rom-Com (`raj-reva-3d` / `leo-chloe-3d`)
+| Role | Base Voice | Rate / Pitch | Cumulative `rubberband` | Gain |
+|---|---|---|---|---|
+| **Narrator** | `en-US-AndrewNeural` | `+16%`, `+2Hz` | `1.280` | `1.00` |
+| **Male Lead (`Leo`)** | `en-IN-PrabhatNeural` | `+14%`, `+3Hz` | `1.276` *(matches `1.10 × 1.16`)* | `1.08` |
+| **Female Lead (`Chloe`)** | `en-IN-NeerjaExpressiveNeural` | `+7%`, `+1Hz` | `1.040` | `1.02` |
+| **Best Friend (`Marco`)** | `en-US-GuyNeural` | `+14%`, `+2Hz` | `1.190` *(matches `0.96 × 1.24`)* | `1.06` |
+
+### 2D Cel-Shaded Anime Comedy (`cat-ears-anime-2d`)
+| Role | Base Voice | Rate / Pitch | `rubberband` | Gain |
+|---|---|---|---|---|
+| **Narrator** | `en-US-AndrewNeural` | `+18%`, `+2Hz` | `1.280` | `1.05` |
+| **Protagonist (`Ren`)** | `en-US-AndrewNeural` | `+16%`, `+3Hz` | `1.240` | `1.12` |
+| **Tsundere (`Akari`)** | `en-US-AvaNeural` | `+14%`, `+4Hz` | `1.180` | `1.10` |
+| **Yandere (`Miko`)** | `en-US-EmmaNeural` | `+7%`, `+2Hz` | `1.140` | `1.08` |
+
 ## Production Rules
 - **Generate per-scene segments** with WAV caching and **6 retries** (mitigates `edge-tts` `ConnectionClosedBeforeAudio`).
 - **Auto-pack timelines dynamically:** measure actual trimmed WAV durations and write `src/audio/sceneTimings.ts` directly — leave only **`0.15–0.35 s`** beats between scenes so there are **ZERO accidental silent gaps**.
 - **Preserve caption sync when changing voice tone:** use FFmpeg `rubberband=pitch=X:tempo=1.0:formant=shifted` so word timestamps remain `0.000 s` exact!
+- **Incremental Character Renames:** reuse unchanged `*_roblox.wav` lines and re-synthesize **only** name-containing lines. Match the exact cumulative `rubberband` pitch (avoid double-shifting!) and fit slight syllable differences with gentle `atempo` (`min(1.22, dur_raw / max(0.2, slot_dur - 0.02))`) + `6 ms` edge fades so existing `CUES` remain locked.
 - **Always verify intelligibility** with Faster-Whisper `small.en` (`lang=en, p=1.00`) after pitch-shifting or EQ.

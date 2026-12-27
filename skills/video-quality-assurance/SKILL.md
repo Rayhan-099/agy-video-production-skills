@@ -28,4 +28,9 @@ Open every generated JPEG and actively hunt for:
 - Static/frozen sequences or jarring scene cuts
 
 ## Mandatory Final Checklist
-Complete every checkbox in [production-checklist.md](../../templates/production-checklist.md) and [quality-standards.md](../../knowledge/quality-standards.md). **Never claim a visual check passed without actually inspecting the images.**
+- Complete every checkbox in [production-checklist.md](../../templates/production-checklist.md) and [quality-standards.md](../../knowledge/quality-standards.md).
+- **Character-Rename Zero-Leftover Audit** *(whenever renaming characters across a project)*:
+  1. `grep -rniE "\b(old_name_1|old_name_2)\b" src/ renders/*.srt package.json` → must return **zero** hits.
+  2. Run `faster-whisper` (`small.en` via raw FFmpeg `f32le` PCM) on the final narration WAV and verify regex hits for old names == **`[]`**.
+  3. Visually confirm **in-world 3D textures/signs** (noticeboards, phone UI cards, end banners) on `contact_sheet.jpg` show **only** the new names — never trust partial frame splices when shared sets display names!
+- **Never claim a visual check passed without actually inspecting the images.**

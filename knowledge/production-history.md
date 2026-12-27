@@ -51,4 +51,22 @@ Verified directly from files and `ffprobe` measurements on disk (`~/Videos/Chris
   - Tight auto-packed narration (`src/audio/sceneTimings.ts`, zero silent gaps) + 55+ SFX
   - Requested BGM (`TEMPOREX - Numbers`), later lowered from `0.50` (`-22.4 LUFS`) to `0.22` (`-29.5 LUFS` pre-duck) with sidechain ducking after LUFS audit
   - High-pitch Roblox voice via `rubberband=pitch=1.28:tempo=1.0:formant=shifted` (Whisper verified `p=1.00`, zero caption drift)
-- **Status:** *Tested & successful* — current gold-standard benchmark (`~31 min` CPU SwiftShader render for `1209` frames with `Reflector` + full PBR).
+- **Status:** *Tested & successful* — 3D PBR/GLSL benchmark (`~31 min` CPU SwiftShader render for `1209` frames with `Reflector` + full PBR).
+
+### 05 — *Raj × Reva — The Rizzless Romance* (3D Roblox College Rom-Com)
+- **Output:** `Projects/raj-reva-3d/renders/raj_reva_final.mp4` (`1080×1920`, `30 FPS`, `1818` frames / `60.667 s`, `38.8 MB`, `5.12 Mbps`, `-12.4 LUFS`, `0` black frames) + `renders/raj_reva_nobgm_backup.mp4` (original zero-BGM master)
+- **Tech:** Remotion `4.0` + Three.js PBR/GLSL (`--gl=swangle`), 7 voice-locked scenes (`Hook3D`, `Queen3D`, `RizzMontage3D`, `Bench3D`, `Flashback3D`, `SecondTwist3D`, `Payoff3D`), 4-speaker `edge-tts` cast (`NARR`, `RAJ`, `REVA`, `RAJNISH`) with per-speaker `rubberband` pitch-shift, `TEMPOREX - Numbers` @ `volume=0.22` sidechain-ducked.
+- **Key Lesson:** Renamed friend character `Kabir` → `Rajnish` cleanly before final render; full audio + SRT + in-world props aligned across 7 scenes.
+
+### 05b — *Leo × Chloe — The Rizzless Romance* (Incremental Rename Edition)
+- **Output:** `Projects/leo-chloe-3d/renders/leo_chloe_final.mp4` (`1080×1920`, `30 FPS`, `1822` frames / `60.736 s`, `39.8 MB`, `5.25 Mbps`, `-13.1 LUFS`, `-0.9 dBFS` true peak, `0` black frames) + `renders/leo_chloe_final.srt`
+- **Tech:** Cloned from `raj-reva-3d` with hardlinked `node_modules`; renamed `Raj` → `Leo`, `Reva` → `Chloe`, `Rajnish` → `Marco`, `Bhai` → `Bro`. Reused 13 unchanged `*_roblox.wav` lines + 3D code + SFX + BGM; re-synthesized only the 11 name-containing lines into exact `CUES` frame slots with `atempo` fit.
+- **Key Lessons:**
+  - Shared 3D environments (corridor noticeboard `SHORT ATTENDANCE: LEO (41%)`) required a full WebGL re-render rather than partial frame splicing.
+  - Whisper `small.en` via raw FFmpeg `f32le` PCM array verified `[]` zero old-name hits and bypassed PyAV `metadata_errors`.
+  - Final `freezedetect` flagged only the two intentional comedic holds (`38.37 s` / `0.57 s`, `58.00 s` / `0.77 s`).
+
+### 06 — *My Crush's Lies Sprout Cat Ears* (2D Cel-Shaded Anime Comedy)
+- **Output:** `Projects/cat-ears-anime-2d/renders/cat_ears_anime_final.mp4` (`1080×1920`, `30 FPS`, exact `1800` frames / `60.011 s`, `35.6 MB`, `4.75 Mbps`, `-14.0 LUFS`, `-0.3 dBFS` true peak, `LRA 2.2 LU`, `0` black/freeze) + `renders/cat_ears_anime_final.srt`
+- **Tech:** Remotion `4.0` + articulated cel-shaded SVG rigs (`AnimeCharacterRig.tsx`, `AnimeBackgrounds.tsx`, `AnimeOverlays.tsx`), 6 scenes (`Hook2D`, `Premise2D`, `Yandere2D`, `EarWar2D`, `Reversal2D`, `Twist2D`), **live RMS lip-sync** (`src/audio/mouthData.ts`), 4-voice high-pitched anime cast (`NARR 1.28`, `REN 1.24`, `AKARI 1.18`, `MIKO 1.14`), and **original 60.000 s anime score** composed via `mido` + rendered via `fluidsynth` (`GeneralUser-GS.sf2`), peak-normalized to `-1.0 dBFS` and mixed at **exact `volume=0.30` (`-10.46 dB`)** with gentle VO-first sidechain ducking.
+- **Status:** *Tested & successful* — establishes the studio's complete **2D anime comedy pipeline**.

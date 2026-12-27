@@ -24,3 +24,19 @@ Every workflow below has been tested end-to-end and verified on rendered MP4 del
 ## Workflow D — HyperFrames 2.5D Composited Short
 *Used in Project 01 v1 (archived fallback).*
 - Best only for painterly storyboard compositions with multiplane parallax — **do not** use when the user asks for real articulated character animation or 3D.
+
+## Workflow E — 2D Cel-Shaded Anime Comedy Reel (SVG Rigs + Lip-Sync + Original Score)
+*Used in Project 06 (`cat-ears-anime-2d`).*
+1. **Autonomous concept & tight 60 s structure** — lock premise around one escalating visual gag (e.g., lies sprouting growing cat ears), exact `1800` frames (`60.000 s @ 30 FPS`).
+2. **Multi-voice expressive anime cast** — distinct `edge-tts` base voices + `rubberband` pitch presets (`NARR 1.28`, male lead `1.24`, tsundere `1.18`, yandere `1.14`), auto-packed into `sceneTimings.ts`.
+3. **Live RMS lip-sync envelope** — compute frame-accurate normalized mouth-openness & active speaker from the packed narration WAV into `src/audio/mouthData.ts` (see `scripts/audio/build_lip_sync.py`).
+4. **Original `mido` + `FluidSynth` score (when BGM is requested)** — compose dynamic multi-track MIDI (`pizz`, `lead/marimba`, `bass`, `strings/brass`, `drums`) shifting mood per scene, render with `GeneralUser-GS.sf2`, peak-normalize to `-1.0 dBFS`, and mix at **exact `volume=0.30` (`-10.46 dB`)** with gentle VO-first sidechain ducking.
+5. **Articulated cel-shaded SVG rigs** — reusable `AnimeCharacterRig.tsx` (eye moods, blink, hair sway, blushing, dynamic mouth from `mouthData.ts`, reactive gag props) + animated parallax backgrounds + selective anime FX overlays.
+6. **Fast CPU render & QA** — `--concurrency=2` (no WebGL needed!), TV-range finalize, full `qa_verify.sh` + contact sheet inspection.
+
+## Workflow F — Incremental Character Rename & Audio Re-pack
+*Used in Project 05b (`leo-chloe-3d` cloned from `raj-reva-3d`).*
+1. **Clone project cheaply** — copy `src/`, `public/`, configs, and hardlink `node_modules` (`cp -al`) so the original project stays 100% untouched.
+2. **Global code & prop rename** — rename identifiers, 3D canvas textures/noticeboards, phone UI cards, `captionsData.ts`, `package.json`, and output filenames; verify with `grep -rniE` against all old names.
+3. **Incremental voice rebuild** — reuse unchanged `*_roblox.wav` lines and SFX/BGM; re-synthesize **only** name-containing lines matching the exact cumulative `rubberband` pitch of reused lines, applying gentle `atempo` fit (`min(1.22, dur_raw / (slot_dur - 0.02))`) + `6 ms` fades to fit existing `CUES` slots.
+4. **Verify spoken names & know when to re-render** — decode narration to raw FFmpeg `f32le` 16 kHz PCM for Whisper name-hit check (`[]` old names). **Only use lossless audio remux** if zero pixels show old names; if shared 3D sets/textures (noticeboards, signs, phones) contain old names, run a **full WebGL re-render** after checking 3 targeted preview stills.
