@@ -70,3 +70,18 @@ Verified directly from files and `ffprobe` measurements on disk (`~/Videos/Chris
 - **Output:** `Projects/cat-ears-anime-2d/renders/cat_ears_anime_final.mp4` (`1080×1920`, `30 FPS`, exact `1800` frames / `60.011 s`, `35.6 MB`, `4.75 Mbps`, `-14.0 LUFS`, `-0.3 dBFS` true peak, `LRA 2.2 LU`, `0` black/freeze) + `renders/cat_ears_anime_final.srt`
 - **Tech:** Remotion `4.0` + articulated cel-shaded SVG rigs (`AnimeCharacterRig.tsx`, `AnimeBackgrounds.tsx`, `AnimeOverlays.tsx`), 6 scenes (`Hook2D`, `Premise2D`, `Yandere2D`, `EarWar2D`, `Reversal2D`, `Twist2D`), **live RMS lip-sync** (`src/audio/mouthData.ts`), 4-voice high-pitched anime cast (`NARR 1.28`, `REN 1.24`, `AKARI 1.18`, `MIKO 1.14`), and **original 60.000 s anime score** composed via `mido` + rendered via `fluidsynth` (`GeneralUser-GS.sf2`), peak-normalized to `-1.0 dBFS` and mixed at **exact `volume=0.30` (`-10.46 dB`)** with gentle VO-first sidechain ducking.
 - **Status:** *Tested & successful* — establishes the studio's complete **2D anime comedy pipeline**.
+
+### 07 — *Mood Weather Town* (`mood-weather-3d`, 3D Roblox Town Story)
+- **Output:** `Projects/mood-weather-3d/renders/mood_weather_final.mp4` (`1080×1920`, `30 FPS`, `1625` frames / `54.17 s` video, `54 MB`)
+- **Tech:** Remotion `4.0` + Three.js PBR/GLSL (`--gl=swangle`), `GradeShader` post chain, 3 Golden Staging Laws, `qa_metrics.py` (`87.8 / 100`).
+- **Key Lesson:** Rebuilding scenes per `<Sequence>` on 4-core CPU SwiftShader took `~98 min` (motivated Persistent Single-World pooling below). Minor note: foreground tree leaf briefly grazed left edge on `s21_bully_bolt`.
+
+### 08 — *Office WiFi Anime* (`office-wifi-anime-2d`, 2D Anime Office Rom-Com)
+- **Output:** `Projects/office-wifi-anime-2d/renders/office_wifi_final.mp4` (`1080×1920`, `30 FPS`, exact `1800` frames / `60.00 s` video, `27 MB`)
+- **Tech:** Remotion `4.0` + articulated cel-shaded SVG rigs, live RMS lip-sync, original `mido`/`FluidSynth` score @ `volume=0.30`.
+- **Key Lesson:** Render SVG arms **after** torso and watch y-down rotation signs (`+` left arm out/up, `-` right arm out/up).
+
+### 09 — *Battery Town* (`battery-town-3d`, Persistent Single-World 3D Roblox Story)
+- **Output:** `Projects/battery-town-3d/renders/battery_town_final.mp4` (`1080×1920`, `30 FPS`, `1599` frames / `53.30 s` video, `43 MB`)
+- **Tech:** Remotion `4.0` + Three.js **Persistent Single-World pooling** (one shared world toggled per frame by lighting mood/cameras/props), `0` lens grazes, `qa_metrics.py` (`80.9 / 100`).
+- **Key Lesson:** Persistent Single-World pooling rendered `1599` frames in **`41.7 min`** vs `~98 min` for `1625` frames = **`2.35×` faster** on 4-core i3-1005G1 CPU SwiftShader.

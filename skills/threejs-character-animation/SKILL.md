@@ -43,4 +43,5 @@ Apply effects **only where they serve the scene**: water scenes get `Reflector` 
 
 ## Performance Notes (CPU SwiftShader via `--gl=swangle`)
 - Cache all procedural textures in a module-level `Map`.
-- Always render **1 hero still per scene first** (`remotion still --gl=swangle`) — and **batch storyboards in ~17-frame chunks** with `--timeout=180000`, zero-padding filenames before stitching! — before launching a full `~20–40 min` render.
+- **Persistent Single-World 3D Pooling (`2.35×` verified speedup):** Build one shared Three.js world (`Scene`, terrain, props, rigs, textures, shadows) and toggle lighting mood, camera poses, prop visibility, and state flags per frame instead of mounting/disposing separate worlds per `<Sequence>` (`battery-town-3d`: `1599` f in `41.7 min` vs `mood-weather-3d`: `1625` f in `~98 min`).
+- Always render **1 hero still per scene first** (`remotion still --gl=swangle`) — and **batch storyboards in ~17-frame chunks** with `--timeout=180000`, zero-padding filenames before stitching! — before launching a full render.

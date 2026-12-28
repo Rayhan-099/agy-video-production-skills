@@ -28,9 +28,12 @@ ffmpeg -hide_banner -i "$MP4" -af ebur128=peak=true -vn -f null - 2>&1 | grep -A
 
 echo "=== CONTACT SHEET (4x4) ==="
 FPS_EXPR=$(python3 -c "print(f'{16 / max(1.0, float($DUR)):.6f}')")
-ffmpeg -y -v error -i "$MP4" \
-  -vf "fps=${FPS_EXPR},scale=270:480,drawtext=text='%{pts\:hms}':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.65,tile=4x4" \
-  -frames:v 1 -q:v 3 "$OUT/contact_sheet.jpg"
+if ffmpeg -hide_banner -filters 2>/dev/null | grep -q " drawtext "; then
+  VF="fps=${FPS_EXPR},scale=270:480,drawtext=text='%{pts\:hms}':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.65,tile=4x4"
+else
+  VF="fps=${FPS_EXPR},scale=270:480,tile=4x4"
+fi
+ffmpeg -y -v error -i "$MP4" -vf "$VF" -frames:v 1 -q:v 3 "$OUT/contact_sheet.jpg"
 
 echo "Saved contact sheet: $OUT/contact_sheet.jpg"
 echo "Reminder: inspect $OUT/contact_sheet.jpg and scene motion strips visually before claiming completion!"
