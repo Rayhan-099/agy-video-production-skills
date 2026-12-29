@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.0 — 2026-12-29
+- Added clean-room **AGY 2D Anime Character Studio** (`starter/src/characters/`), **Story Direction DSL** (`starter/src/director/`, `scripts/story/compile_storyboard.py`, `scripts/story/test_storyboard_compiler.py`), **`scripts/audio/align_script.py`**, **`--safe-area`** flag on `scripts/quality-check/qa_verify.sh`, and **11th specialist skill** `skills/anime-2d-storytelling/SKILL.md`.
+- Added copyright-clean text-only reference-video analysis (`docs/reference-video-analysis/*.md`) plus `docs/character-system.md`, `docs/story-direction.md`, and `docs/character_expressions_showcase.jpg`.
+- Updated `knowledge/lessons-learned.md` (Whisper `SequenceMatcher` alignment, `ACTION_BEATS` shared timing, 10-layer 2D rig/warm ink, `--safe-area`, 6-zone 3D pacing jump `16.6 → 99.2`) and `knowledge/production-history.md` (Projects 10–12: `aiaigasa-tokyo-3d`, `gf-scoreboard-2d`, `pocket-love-3d`).
+- Cross-linked `video-director`, `anime-inspired-animation`, and `subtitles-and-sound` to the new modules.
+
 ## v1.2.0 — 2026-12-27
 - Benchmarked and integrated the strongest engineering, storytelling, staging, and QA ideas from **`blocky-3d-story-video`** (keeping our superior PBR/GLSL, 2D anime, TTS/lip-sync/MIDI, and Chrome 158 `--gl=swangle` stack untouched).
 - Added 4 tested, zero-OpenCV Python tools:

@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Full automated technical + visual QA sheet generator for rendered Reels
-# Usage: ./qa_verify.sh <mp4_path> [output_qa_dir]
+# Usage: ./qa_verify.sh <mp4_path> [output_qa_dir] [--safe-area]
 set -euo pipefail
 
-MP4="${1:?Usage: $0 <mp4_path> [output_qa_dir]}"
+MP4="${1:?Usage: $0 <mp4_path> [output_qa_dir] [--safe-area]}"
 OUT="${2:-$(dirname "$MP4")/../qa/final}"
+SAFE_FLAG="${3:-}"
 mkdir -p "$OUT"
 
 echo "=== FILE ==="
@@ -28,10 +29,16 @@ ffmpeg -hide_banner -i "$MP4" -af ebur128=peak=true -vn -f null - 2>&1 | grep -A
 
 echo "=== CONTACT SHEET (4x4) ==="
 FPS_EXPR=$(python3 -c "print(f'{16 / max(1.0, float($DUR)):.6f}')")
-if ffmpeg -hide_banner -filters 2>/dev/null | grep -q " drawtext "; then
-  VF="fps=${FPS_EXPR},scale=270:480,drawtext=text='%{pts\:hms}':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.65,tile=4x4"
+FILTERS="$(ffmpeg -hide_banner -filters 2>/dev/null || true)"
+SAFE_FILTER=""
+if [ "$SAFE_FLAG" = "--safe-area" ] && grep -qw "drawbox" <<< "$FILTERS"; then
+  # Instagram 9:16 safe area (100px sides, 220px top, 420px bottom) scaled to 270x480 tile
+  SAFE_FILTER=",drawbox=x=25:y=55:w=220:h=320:color=red@0.75:t=2"
+fi
+if grep -qw "drawtext" <<< "$FILTERS"; then
+  VF="fps=${FPS_EXPR},scale=270:480${SAFE_FILTER},drawtext=text='%{pts\:hms}':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.65,tile=4x4"
 else
-  VF="fps=${FPS_EXPR},scale=270:480,tile=4x4"
+  VF="fps=${FPS_EXPR},scale=270:480${SAFE_FILTER},tile=4x4"
 fi
 ffmpeg -y -v error -i "$MP4" -vf "$VF" -frames:v 1 -q:v 3 "$OUT/contact_sheet.jpg"
 

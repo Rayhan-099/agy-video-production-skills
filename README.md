@@ -6,7 +6,7 @@ A permanent, modular, **AGY-discoverable video production skill repository** dis
 
 ## Quick Installation (AGY Global Discovery)
 
-Register `skills/` in `~/.gemini/config/skills.json` so Antigravity automatically discovers all 10 specialist skills on demand (progressive disclosure):
+Register `skills/` in `~/.gemini/config/skills.json` so Antigravity automatically discovers all 11 specialist skills on demand (progressive disclosure):
 
 ```json
 {
@@ -26,7 +26,15 @@ When you say something like:
 AGY reads the lightweight `name`/`description` frontmatter injected from `skills/*/SKILL.md` and loads only the relevant specialist skills:
 - **Roblox comedy Reel:** `video-director` + `short-form-storytelling` + `roblox-3d-animation` + `voiceover-direction` + `subtitles-and-sound` + `remotion-production` + `ffmpeg-rendering` + `video-quality-assurance`
 - **Anime-inspired 3D Reel:** `video-director` + `short-form-storytelling` + `anime-inspired-animation` + `threejs-character-animation` + `voiceover-direction` + `remotion-production` + `ffmpeg-rendering` + `video-quality-assurance`
+- **Declarative 2D anime story Reel (`.story` DSL + 10-layer rig):** `video-director` + `anime-2d-storytelling` + `short-form-storytelling` + `voiceover-direction` + `subtitles-and-sound` + `remotion-production` + `ffmpeg-rendering` + `video-quality-assurance`
 - **Science / explainer 3D Reel:** `video-director` + `short-form-storytelling` + `threejs-character-animation` + `voiceover-direction` + `subtitles-and-sound` + `remotion-production` + `ffmpeg-rendering` + `video-quality-assurance`
+
+## New in v1.3.0 — Character Studio & Story Direction DSL
+- **10-Layer Parametric 2D Rig:** [`starter/src/characters/`](./starter/src/characters/) — `14` distinct expressions, `15` actions, `4` original presets (`sora`, `yuki`, `haru`, `mei`). See [`docs/character-system.md`](./docs/character-system.md).
+- **Validated `.story` DSL & Runner:** [`starter/src/director/`](./starter/src/director/) + [`scripts/story/compile_storyboard.py`](./scripts/story/compile_storyboard.py) + shared `ACTION_BEATS` hit table. See [`docs/story-direction.md`](./docs/story-direction.md).
+- **Word-Exact Script Aligner:** [`scripts/audio/align_script.py`](./scripts/audio/align_script.py) (`difflib.SequenceMatcher` Whisper-to-script alignment eliminating homophones).
+- **Public Companion Toolkit:** [AGY Video Studio](https://github.com/Rayhan-099/agy-video-studio) (MIT).
+- **Reference Analysis (text only, zero copyrighted assets):** [`docs/reference-video-analysis/`](./docs/reference-video-analysis/).
 
 ## Repository Structure
 
@@ -73,6 +81,9 @@ agy-video-production-skills/
 | 03 | *Your Brain Is Editing Reality* | Full 3D Roblox (Remotion + Three.js) | `1080×1920`, `30 FPS`, `42.01 s` | 17 MB | AndrewNeural VO + SFX only (no BGM) |
 | 04 v1 | *Grades Control Your Height* | Full 3D Roblox + anime FX | `1080×1920`, `30 FPS`, `46.02 s` | 22 MB | AndrewNeural VO + SFX only (no BGM) |
 | 04 v2 | *Grades Control Your Height* | Full 3D PBR + GLSL + tight story | `1080×1920`, `30 FPS`, `40.30 s` | 40.2 MB | Pitched Roblox VO + 55+ SFX + BGM 22% |
+| 10 | *Aiaigasa Tokyo* | 3D PBR/GLSL (no-BGM edition) | `1080×1920`, `30 FPS`, `57.90 s` | 34 MB | VO + rain + SFX only (`73.7 / 100`) |
+| 11 | *GF Scoreboard* | 2D anime romance (7 rooms) | `1080×1920`, `30 FPS`, `55.81 s` | 26 MB | Multi-voice VO + SFX (`96.4 / 100`) |
+| 12 | *Pocket Love* | 3D persistent world (6 color zones) | `1080×1920`, `30 FPS`, `57.05 s` | 31 MB | VO + SFX (`92.6 / 100`, `pacing: 99.2`) |
 
 See [knowledge/production-history.md](./knowledge/production-history.md) for exact findings and [knowledge/lessons-learned.md](./knowledge/lessons-learned.md) for verified fixes.
 

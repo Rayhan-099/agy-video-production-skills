@@ -21,15 +21,14 @@ Mix anime cinematic exaggeration into 3D worlds without turning the video into f
 Use speed lines, impact shakes, and glow eyes strictly at **emotional peaks, twists, and punchlines** so the contrast lands hard. Never leave heavy overlays obscuring educational diagrams or key facial reactions.
 
 ## Full 2D Cel-Shaded Anime Mode (No 3D Required)
-*Verified in `cat-ears-anime-2d` (`60.011 s`, exact `1800` frames, `1080×1920 @ 30 FPS`, `-14.0 LUFS`, `0` black/freeze).*
-
-Use this mode when the user asks for a **2D anime Reel** instead of 3D Roblox:
+Use this mode when the user asks for a **2D anime Reel** instead of 3D:
 1. **Modular SVG Architecture:**
-   - `src/characters/AnimeCharacterRig.tsx` — articulated head, eyes (expressive iris + highlight + blink), brows, dynamic hair sway, blush lines, arm/hand gestures, **live mouth driven by `mouthData.ts`**, and reactive comedy props (e.g., ears growing dynamically from lie severity).
-   - `src/components/AnimeBackgrounds.tsx` — parallax cel-shaded school/courtyard/hallway environments that switch tone per beat (bright romantic F-major vs dark violet yandere shift).
-   - `src/components/AnimeOverlays.tsx` — speed lines, manga impact panels, blush overlays, sparkles, steam puffs, and mobile-safe kinetic captions.
+   - `src/characters/AnimeCharacterRig.tsx` — articulated head, expressive eyes + blink, brows, dynamic hair sway, blush lines, hand gestures, **live mouth driven by `mouthData.ts`**, and reactive comedy props (e.g., sprouting cat ears, comic steam puffs).
+   - `src/components/AnimeBackgrounds.tsx` — parallax cel-shaded environments that shift color/lighting tone per emotional beat (e.g., bright pastel pop vs dark violet comedic threat).
+   - `src/components/AnimeOverlays.tsx` — speed lines, manga impact panels, blush overlays, sparkles, and mobile-safe kinetic captions.
 2. **Live Per-Frame RMS Lip-Sync (`src/audio/mouthData.ts`):**
    - Generate a `total_frames` array of normalized mouth openness (`0..1`) + active speaker directly from the packed narration WAV (use [build_lip_sync.py](../../scripts/audio/build_lip_sync.py)) so characters **never** flap mouths during pauses.
 3. **Autonomous Story Design:**
-   - When asked to pick a story yourself, brainstorm 15–20 premises internally, score on comedy/originality/escalation/twist/chemistry/visual gag, and lock onto **one clear escalating supernatural/romantic rule** understandable in 3 seconds.
-4. **Fast Render:** no `--gl=swangle` needed — render with `--concurrency=2` for crisp, fast CPU output.
+   - When asked to pick a story independently, brainstorm 15–20 premises internally, score on comedy/originality/escalation/twist/chemistry/visual gag, and lock onto **one clear escalating rule** understandable within 3 seconds.
+4. **Fast Render:** no `--gl=swangle` needed — render with `--concurrency=2` for fast CPU output.
+5. **Upgraded 10-Layer Rig & `.story` DSL:** For character-driven 2D anime shorts with typed `CharacterSpec` rigs (14 expressions, 15 actions, two-tier warm ink) and declarative storyboards, use [`anime-2d-storytelling`](../anime-2d-storytelling/SKILL.md) alongside [`starter/src/characters/`](../../starter/src/characters/) and [`starter/src/director/`](../../starter/src/director/).

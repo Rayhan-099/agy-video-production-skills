@@ -85,3 +85,18 @@ Verified directly from files and `ffprobe` measurements on disk (`~/Videos/Chris
 - **Output:** `Projects/battery-town-3d/renders/battery_town_final.mp4` (`1080×1920`, `30 FPS`, `1599` frames / `53.30 s` video, `43 MB`)
 - **Tech:** Remotion `4.0` + Three.js **Persistent Single-World pooling** (one shared world toggled per frame by lighting mood/cameras/props), `0` lens grazes, `qa_metrics.py` (`80.9 / 100`).
 - **Key Lesson:** Persistent Single-World pooling rendered `1599` frames in **`41.7 min`** vs `~98 min` for `1625` frames = **`2.35×` faster** on 4-core i3-1005G1 CPU SwiftShader.
+
+### 10 — *Aiaigasa Tokyo* (`aiaigasa-tokyo-3d`, Japanese Umbrella Romance — 3D No-BGM Edition)
+- **Output:** `Projects/aiaigasa-tokyo-3d/renders/aiaigasa_tokyo_final.mp4` (`1080×1920`, `30 FPS`, `1737` frames / `57.90 s`, `34 MB`, `-13.6 LUFS`, SFX + rain only; backup `aiaigasa_tokyo_with_bgm_backup.mp4`)
+- **Tech:** Remotion `4.0` + Three.js PBR/GLSL (`--gl=swangle`), lossless audio-only remux removing BGM while preserving all SFX.
+- **QA:** `qa_metrics.py` **`73.7 / 100`** (`detail: 100.0`, `sound: 100.0`, `stability: 100.0`, `pacing: 16.6` because single shared night/rain palette under-counted 29 authored shots in RGB histogram cut detection).
+
+### 11 — *GF Scoreboard* (`gf-scoreboard-2d`, 2D Anime Romance Comedy)
+- **Output:** `Projects/gf-scoreboard-2d/renders/gf_scoreboard_final.mp4` (`1080×1920`, `30 FPS`, `1674` frames / `55.81 s`, `26 MB`, `-13.7 LUFS`)
+- **Tech:** Remotion `4.0` + 2D cel-shaded anime SVG rigs across 7 pastel/moody rooms, live RMS lip-sync, multi-voice TTS cast.
+- **QA:** `qa_metrics.py` **`96.4 / 100`** — every single category `>= 90.8` (`camera: 90.8`, `pacing: 94.9`, `narration: 94.9`, `arc: 99.8`, `detail/sound/stability: 100.0`).
+
+### 12 — *Pocket Love* (`pocket-love-3d`, 3D Roblox Town w/ 6 Distinct Color Zones)
+- **Output:** `Projects/pocket-love-3d/renders/pocket_love_final.mp4` (`1080×1920`, `30 FPS`, `1711` frames / `57.05 s`, `31 MB`, `-13.4 LUFS`)
+- **Tech:** Remotion `4.0` + Three.js persistent single-world pooling across 6 distinct color-graded zones (`27.3 min` CPU render — fastest full 1700+ frame 3D render yet!), updating `key.target.position` per zone.
+- **QA:** `qa_metrics.py` **`92.6 / 100`** (`pacing: 99.2` with **`35/35` cuts detected**, `camera: 95.7`, `detail/sound/stability: 100.0`).

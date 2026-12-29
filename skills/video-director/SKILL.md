@@ -27,6 +27,7 @@ Transform any raw topic into a clear, entertaining, visually polished short-form
    - Always include: `short-form-storytelling`, `voiceover-direction`, `subtitles-and-sound`, `remotion-production`, `ffmpeg-rendering`, `video-quality-assurance`.
    - Add for blocky 3D worlds: `roblox-3d-animation`, `threejs-character-animation`.
    - Add for heightened drama/comedy: `anime-inspired-animation`.
+   - Add for full declarative 2D anime stories (10-layer Character Studio + `.story` DSL): `anime-2d-storytelling`.
 5. **Choose proven render architecture:**
    - Default for 3D requests: **Remotion + Three.js (`ThreeScene.tsx`) + `proceduralPBR.ts`** (`--gl=swangle`, `30 FPS`).
    - Default for fast vector/motion-graphics explainers: **Remotion + articulated SVG rigs**.

@@ -50,6 +50,16 @@ Every item below was actually encountered and fixed during Projects 01–04.
 | Storyboard frame order scrambled | Unpadded 2-digit vs 3-digit filenames across `--frames` batches | Render `~17`-frame batches w/ `--timeout=180000` and zero-pad filenames to 3 digits | Adopted |
 | Generated voice drags between sentences | Median pauses `> 0.5 s` | Run `scripts/audio/tighten_pauses.py --target 0.36` (removes `< -50 dBFS` silence only) | Adopted |
 
+## Competitive Teardown & Reference Video Upgrades (Clean-Room MIT)
+| Problem | Cause | Verified Fix | Status |
+|---|---|---|---|
+| Whisper homophones sneak into final captions (`"All tests green"` → `"I'll test green"`) | ASR guesses phonetically without seeing ground-truth script | Run `scripts/audio/align_script.py` (`difflib.SequenceMatcher` keeping Whisper timestamps while restoring exact script words) | Tested & successful |
+| Visual impacts drift away from SFX pops/whooshes | Timing hardcoded separately in Remotion TSX and Python SFX builder | Share one single-source-of-truth hit table (`starter/src/director/actionBeats.ts` — `ACTION_BEATS`) across animation & SFX | Tested & successful |
+| Flat 2D anime characters read like circles with stickers | Uniform black `#000` strokes, closed eye ovals, circular heads | Build 10-layer occluded SVG rig (`CharacterRig2D.tsx`): warm charcoal-plum ink (`#2d1f24`), two-tier stroke weight (`ow` / `0.46×ow`), multi-point jaws, almond eyes w/ open lower lid & upper sclera shadow, tapered bangs + zigzag sheen, softer `#6e5c63` background ink | Tested & successful |
+| Story changes require tedious React rewiring per reel | Scenes hardcoded directly inside JSX components | Author declarative `.story` scripts validated & compiled by `scripts/story/compile_storyboard.py` / `parseDirectorScript.ts` into typed `StoryboardAST` executed by `DirectorComposition.tsx` | Tested & successful |
+| Captions/HUD collide with Instagram Reels UI buttons | No visual safe-area guide during QA | Pass `--safe-area` to `scripts/quality-check/qa_verify.sh` to overlay red Instagram margin guides (`drawbox`) | Tested & successful |
+| Single-palette 3D Reel scores `pacing: 16.6` despite 29 authored shots | RGB histogram Bhattacharyya cut detector misses hard cuts inside one shared color palette | Author distinct lighting/color zones (e.g., 6 distinct 3D zones in `pocket-love-3d` jumped `pacing` to **`99.2`** with `35/35` cuts detected; 7 pastel/moody rooms in `gf-scoreboard-2d` hit **`96.4 / 100` overall**), AND update `key.target.position` per zone | Tested & successful |
+
 ## Not Yet Tested / Experimental
 - **React Three Fiber (`@react-three/fiber`)** — listed as an option in project briefs, but all completed 3D Reels used direct vanilla **Three.js** inside a deterministic `ThreeScene.tsx` wrapper (fewer React reconciliation pitfalls inside Remotion). *Recommended for exploration only — do not replace working `ThreeScene.tsx` without testing.*
 - **60 FPS WebGL rendering** — all verified renders are `30 FPS` due to CPU SwiftShader speed (`~1.0–1.5 s/frame` for PBR + `Reflector`). *60 FPS on CPU would double render time to ~40–60 min.*
