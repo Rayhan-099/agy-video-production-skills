@@ -42,3 +42,13 @@ Use this skill whenever building a **2D anime comedy, romance, dialogue, or slic
 
 ## Working Reference Example
 See [`examples/anime-director-demo/`](https://github.com/Rayhan-099/agy-video-studio/tree/main/examples/anime-director-demo) in the companion public repository (*The Borrowed Scarf Protocol*).
+
+## Studio-Grade Slender Upgrade (`PeakAnimeRig2D` + `PeakScenes2D` — `97.1 / 100` Recipe)
+For tall slender illustrated manga/webtoon proportions (e.g., `6.5`-head characters, thin `3.2–3.4 px` warm-plum ink, silky bangs with forehead skin gaps, segmented hair gloss ribbon, gripping prop fingertips, `floor_flop` rug gag, and 10 cool → dark midnight → golden coral/amber rooms):
+- Use [`starter/src/characters/PeakAnimeRig2D.tsx`](../../starter/src/characters/PeakAnimeRig2D.tsx) + [`starter/src/director/PeakScenes2D.tsx`](../../starter/src/director/PeakScenes2D.tsx).
+- **Legitimate `90+` across all 7 `qa_metrics.py` categories:**
+  1. Author **2 crisp visual cuts per spoken beat** (`~36–38 cuts/min`) alternating distinct room palettes (avoid back-to-back identical dark or gold rooms).
+  2. Apply **2-layer parallax (`bg 0.58×`, `fg 1.0×`) with `1.24×` background overscan** so lively sweeps never expose dark frame edges (`motion_median ~ 7.5–7.9`, `static_fraction = 0.0`).
+  3. Keep wall signs/chalkboards at `x >= 165` so horizontal pans never clip text along the left margin.
+  4. Use **cool pastel opening → dark indigo reveal → warm coral/amber sunset finale** (`arc_warmth ~ 1.42`).
+  5. Tuck forearms behind chest-held props (`armsInFront = false`) and draw gripping fingertips on top of the prop edges.

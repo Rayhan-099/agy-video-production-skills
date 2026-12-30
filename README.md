@@ -84,6 +84,7 @@ agy-video-production-skills/
 | 10 | *Aiaigasa Tokyo* | 3D PBR/GLSL (no-BGM edition) | `1080×1920`, `30 FPS`, `57.90 s` | 34 MB | VO + rain + SFX only (`73.7 / 100`) |
 | 11 | *GF Scoreboard* | 2D anime romance (7 rooms) | `1080×1920`, `30 FPS`, `55.81 s` | 26 MB | Multi-voice VO + SFX (`96.4 / 100`) |
 | 12 | *Pocket Love* | 3D persistent world (6 color zones) | `1080×1920`, `30 FPS`, `57.05 s` | 31 MB | VO + SFX (`92.6 / 100`, `pacing: 99.2`) |
+| 13 | *The Secret Jealousy Scoreboard* | Slender 10-layer 2D anime + 3-act OST | `1080×1920`, `30 FPS`, `47.77 s` | 21 MB | `MultilingualNeural` VO + OST @ `0.12` (`97.1 / 100`, **all 7/7 `>= 92.9`**) |
 
 See [knowledge/production-history.md](./knowledge/production-history.md) for exact findings and [knowledge/lessons-learned.md](./knowledge/lessons-learned.md) for verified fixes.
 

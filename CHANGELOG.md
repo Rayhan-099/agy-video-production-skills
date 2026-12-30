@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.4.0 — 2026-12-30
+- Added **`scripts/audio/compose_anime_ost.py`** (3-act `mido` + `FluidSynth` scene-matched OST composer), **`starter/src/characters/PeakAnimeRig2D.tsx`**, and **`starter/src/director/PeakScenes2D.tsx`**.
+- Updated `voiceover-direction` (zero-`rubberband` `MultilingualNeural` voices + native SSML acting direction + warm broadcast EQ + pitch-free `atempo=1.07`), `subtitles-and-sound` (`volume=0.12` subtle OST mix lesson — `0.32` too loud!), and `anime-2d-storytelling` (`97.1 / 100` all-7-above-90 recipe).
+- Recorded **Project 13 (`jealousy-scoreboard-2d`)** verified metrics (`97.1 / 100`, all 7/7 `>= 92.9`) in `knowledge/production-history.md`, `knowledge/lessons-learned.md`, and `README.md`.
+
 ## v1.3.0 — 2026-12-29
 - Added clean-room **AGY 2D Anime Character Studio** (`starter/src/characters/`), **Story Direction DSL** (`starter/src/director/`, `scripts/story/compile_storyboard.py`, `scripts/story/test_storyboard_compiler.py`), **`scripts/audio/align_script.py`**, **`--safe-area`** flag on `scripts/quality-check/qa_verify.sh`, and **11th specialist skill** `skills/anime-2d-storytelling/SKILL.md`.
 - Added copyright-clean text-only reference-video analysis (`docs/reference-video-analysis/*.md`) plus `docs/character-system.md`, `docs/story-direction.md`, and `docs/character_expressions_showcase.jpg`.

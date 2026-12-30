@@ -14,8 +14,8 @@ description: >-
 - **Exact `30%` normalized BGM target (when requested):** peak-normalize the music source to `-1.0 dBFS` first, then apply **`volume=0.30`** (`-10.46 dB` linear amplitude — never `+30 dB`!), followed by gentle voice-first sidechain ducking (`sidechaincompress=threshold=0.08:ratio=1.8:attack=18:release=260`).
 
 ## Original Procedural Anime Score (`mido` + `FluidSynth`)
-- Compose multi-track MIDI (`mido`): pizzicato strings (`ch 0`), marimba/lead (`ch 1`), bass (`ch 2`), strings/brass (`ch 3`), drums (`ch 9`) using upbeat progressions (e.g., F → Dm → Bb → C) that shift dynamics/instrumentation at emotional reversals.
-- Render to `48 kHz` WAV via `fluidsynth -ni -F raw_bgm.wav -r 48000 GeneralUser-GS.sf2 anime_bgm.mid`, peak-normalize to `-1.0 dBFS`, and mix with gentle VO-first ducking.
+- Use reusable [`scripts/audio/compose_anime_ost.py`](../../scripts/audio/compose_anime_ost.py) (`--sf2 <path.sf2>` or `AGY_SF2` env var) — fixed 120 BPM reference grid locks **3-act transitions** (`Act 1` bouncy pizzicato/marimba rom-com → `Act 2` eerie celesta music-box + bowed cello reveal → `Act 3` ascending harp gliss + warm piano & strings sunset finale) to exact cue seconds.
+- **Measured mix level lesson (important!):** even after peak/LUFS normalization (`-15.0 LUFS`), **`volume=0.30–0.32` feels too loud behind dense conversational dialogue**! Start at **`volume=0.12`** (~`8.5 dB` quieter) with vocal-pocket EQ carve (`-1.2 dB @ 3.2 kHz`) and tighter voice-first sidechain ducking (`threshold=0.05:ratio=3.0:attack=15:release=340`). Lowering the OST from `0.32 → 0.12` made voices dramatically clearer and improved Whisper narration QA (`94.5 → 99.0`, exact `0.36 s` median pause!).
 
 ## Dense Layered SFX Design (No Dead Air)
 Build deterministic `48 kHz` stereo SFX in Python (`numpy` + `scipy`) matching every visual event:
